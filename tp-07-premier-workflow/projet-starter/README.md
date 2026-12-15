@@ -1,3 +1,6 @@
+## Truc a copier en haut
+[![.github/workflows/ci.yml](https://github.com/FabienDav/demo-cicd-david/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/FabienDav/demo-cicd-david/actions/workflows/ci.yml)
+
 # demo-cicd — projet de départ du module CI/CD
 
 Service Java minimal : il sert à faire tourner une chaîne d'intégration, pas à impressionner. Vous
