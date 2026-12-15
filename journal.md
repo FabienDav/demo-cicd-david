@@ -7,5 +7,7 @@
 | 2e run  | 11h30 | 32s   |      https://github.com/FabienDav/demo-cicd-david/actions/runs/49518366187       |
 
 # Etape 3
-build 25 marchera mais pas build 21 (car on dit qu'on build en 25)
+supposition : build 25 marchera mais pas build 21 (car on dit qu'on build en 25)
 Run 4 (en 21) : OK
+Run 5 (en 25) : NOK
+Repassage à la normale
