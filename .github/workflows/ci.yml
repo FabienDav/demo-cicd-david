@@ -26,6 +26,13 @@ jobs:
           java-version: '${{ matrix.java }}'
           cache: maven
 
+      - if: matrix.java == '25'
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo-cicd-jar
+          path: target/demo-cicd-*.jar
+          if-no-files-found: error
+
       - name: Build and verify with Maven
         working-directory: tp-07-premier-workflow/projet-starter
         run: mvn -B verify
