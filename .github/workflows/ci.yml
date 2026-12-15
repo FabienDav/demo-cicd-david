@@ -22,4 +22,5 @@ jobs:
           cache: maven
 
       - name: Build and verify with Maven
+        working-directory: tp-07-premier-workflow/projet-starter
         run: mvn -B verify
