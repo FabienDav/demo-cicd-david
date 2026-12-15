@@ -10,4 +10,4 @@
 supposition : build 25 marchera mais pas build 21 (car on dit qu'on build en 25)
 Run 4 (en 21) : OK
 Run 5 (en 25) : NOK
-Repassage à la normale
+Repassage à la normalee
