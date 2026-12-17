@@ -26,15 +26,13 @@ Repassage à la normale
 On met le if dans ci.yml
 
 ## TP 08
+# Etape 2
+Ajout de NextMajor + ces tests
+
+# Etape 3
+![img_2.png](img_2.png)
+
+
 # Etape 7
-- Prédiction : VIDE
-- Verdict JaCoCo : VIDE
-
-# Etape 12
-- Ligne SpotBugs : VIDE
-- Lien du run : VIDE
-- Diagnostic : VIDE
-
-# Etape 18 (hors compte)
-- Verdict : VIDE
-- Texte de la zone de fusion : VIDE
+- ![img.png](img.png)
+- ![img_1.png](img_1.png)
