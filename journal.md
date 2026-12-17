@@ -28,7 +28,7 @@ On met le if dans ci.yml
 ## TP 08
 # Etape 7
 - Prédiction : VIDE
-- Verdict JaCoCo : VIDE
+- Verdict JaCoCo : VIDEe
 
 # Etape 12
 - Ligne SpotBugs : VIDE
