@@ -11,6 +11,10 @@ jobs:
   build:
     name: build (${{ matrix.java }})
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -30,7 +34,30 @@ jobs:
         working-directory: tp-07-premier-workflow/projet-starter
         run: mvn -B verify
 
+      - name: Publish test report
+        if: always()
+        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a
+        with:
+          name: Tests (JDK ${{ matrix.java }})
+          path: tp-07-premier-workflow/projet-starter/target/surefire-reports/*.xml
+          reporter: java-junit
+
       - name: Upload JAR artifact (JDK 25)
+        if: matrix.java == '25'
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo-cicd-jar
+          path: tp-07-premier-workflow/projet-starter/target/demo-cicd-*.jar
+          if-no-files-found: error
+
+      - name: Open issue on main failure
+        if: failure() && github.ref == 'refs/heads/master' && matrix.java == '25'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Échec CI sur la branche (run #${{ github.run_number }})" \
+            --body "Le workflow CI a échoué sur le run #${{ github.run_number }} (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
         if: matrix.java == '25'
         uses: actions/upload-artifact@v7
         with:
