@@ -21,6 +21,8 @@
     <jar.version>3.5.1</jar.version>
     <shade.version>3.6.2</shade.version>
     <jacoco.version>0.8.15</jacoco.version>
+    <checkstyle.version>3.6.0</checkstyle.version>
+    <spotbugs.version>4.10.4.1</spotbugs.version>
     <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
     <log4j.version>2.14.1</log4j.version>
   </properties>
@@ -103,8 +105,7 @@
         </executions>
       </plugin>
 
-      <!-- Coverage is measured from the start and gated later: `jacoco:check` and its
-           threshold are the student's job in TP 08. -->
+      <!-- JaCoCo: mesure et seuil de couverture bloquant (80 % sur Version) -->
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
@@ -119,7 +120,68 @@
             <phase>verify</phase>
             <goals><goal>report</goal></goals>
           </execution>
+          <execution>
+            <id>check</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+            <configuration>
+              <rules>
+                <rule>
+                  <element>CLASS</element>
+                  <includes>
+                    <include>org.sebsy.cicd.Version</include>
+                  </includes>
+                  <limits>
+                    <limit>
+                      <counter>INSTRUCTION</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>0.80</minimum>
+                    </limit>
+                  </limits>
+                </rule>
+              </rules>
+            </configuration>
+          </execution>
         </executions>
+      </plugin>
+
+      <!-- Checkstyle: analyse de style bloquante sur warning -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>${checkstyle.version}</version>
+        <executions>
+          <execution>
+            <id>validate-style</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+        <configuration>
+          <configLocation>checkstyle.xml</configLocation>
+          <violationSeverity>warning</violationSeverity>
+          <failOnViolation>true</failOnViolation>
+          <includeTestSourceDirectory>true</includeTestSourceDirectory>
+        </configuration>
+      </plugin>
+
+      <!-- SpotBugs: analyse statique bloquante au seuil Low -->
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+        <version>${spotbugs.version}</version>
+        <executions>
+          <execution>
+            <id>spotbugs-check</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+        <configuration>
+          <effort>Default</effort>
+          <threshold>Low</threshold>
+          <failOnError>true</failOnError>
+        </configuration>
       </plugin>
     </plugins>
   </build>
