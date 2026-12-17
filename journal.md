@@ -32,6 +32,8 @@ Ajout de NextMajor + ces tests
 # Etape 3
 ![img_2.png](img_2.png)
 
+# Etape 4
+On ajoute des tests et tout, des checkstyles, on modifie ci
 
 # Etape 7
 - ![img.png](img.png)
