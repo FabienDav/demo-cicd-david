@@ -70,15 +70,6 @@ class VersionTest {
     assertEquals("1.4.3", next.toString());
   }
 
-  /*
-  @Test
-  @DisplayName("a major change resets minor and patch to zero")
-  void next_major_resets_minor_and_patch() {
-    Version next = Version.parse("1.4.2").nextMajor();
-
-    assertEquals("2.0.0", next.toString());
-  }
-*/
   @Test
   @DisplayName("zero version is accepted and major outranks minor and patch")
   void zero_version_and_major_comparison() {
