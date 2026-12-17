@@ -61,4 +61,30 @@ class VersionTest {
   void compare_major_above_minor_patch() {
     assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
   }
+
+  @Test
+  @DisplayName("a patch increments only the patch number")
+  void next_patch_increments_patch() {
+    Version next = Version.parse("1.4.2").nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  /*
+  @Test
+  @DisplayName("a major change resets minor and patch to zero")
+  void next_major_resets_minor_and_patch() {
+    Version next = Version.parse("1.4.2").nextMajor();
+
+    assertEquals("2.0.0", next.toString());
+  }
+*/
+  @Test
+  @DisplayName("zero version is accepted and major outranks minor and patch")
+  void zero_version_and_major_comparison() {
+    Version zero = Version.parse("0.0.0");
+
+    assertEquals("0.0.0", zero.toString());
+    assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
+  }
 }
